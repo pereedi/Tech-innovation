@@ -1,14 +1,31 @@
 import { useState } from 'react'
 
+interface NavbarProps {
+  currentPage?: 'home' | 'solutions'
+  onNavigate?: (page: 'home' | 'solutions', hash?: string) => void
+}
+
 const navLinks = [
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'Programs',   href: '#Programs' },
-  { label: 'Projects',  href: '#projects' },
-  { label: 'Values',    href: '#values' },
+  { label: 'Solutions', href: '#solutions', page: 'solutions' as const },
+  { label: 'Programs',  href: '#Programs',  page: 'home' as const },
+  { label: 'Projects',  href: '#projects',  page: 'home' as const },
+  { label: 'Values',    href: '#values',    page: 'home' as const },
 ]
 
-export default function Navbar() {
+export default function Navbar({ currentPage = 'home', onNavigate }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    page: 'home' | 'solutions',
+    href: string
+  ) => {
+    if (onNavigate) {
+      e.preventDefault()
+      onNavigate(page, href)
+    }
+    setMenuOpen(false)
+  }
 
   return (
     <nav
@@ -25,6 +42,7 @@ export default function Navbar() {
         {/* Logo */}
         <a
           href="#"
+          onClick={(e) => handleNavClick(e, 'home', '#')}
           className="font-headline-md text-headline-md font-bold text-on-surface tracking-tight hover:text-primary transition-colors duration-300"
           aria-label="Tech & Innovation home"
         >
@@ -33,16 +51,23 @@ export default function Navbar() {
 
         {/* Desktop nav */}
         <div className="hidden md:flex items-center space-x-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-300"
-            >
-              {link.label}
-            </a>
-          ))}
-          
+          {navLinks.map((link) => {
+            const isActive = link.page === 'solutions' && currentPage === 'solutions'
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNavClick(e, link.page, link.href)}
+                className={`font-label-md text-label-md transition-colors duration-300 ${
+                  isActive
+                    ? 'text-primary font-bold'
+                    : 'text-on-surface-variant hover:text-primary'
+                }`}
+              >
+                {link.label}
+              </a>
+            )
+          })}
         </div>
 
         {/* Mobile hamburger */}
@@ -66,22 +91,23 @@ export default function Navbar() {
           className="md:hidden px-margin-mobile pb-6 border-t border-white/10 flex flex-col gap-4"
           style={{ background: 'rgba(19,19,20,0.9)', backdropFilter: 'blur(24px)' }}
         >
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors duration-300 py-2"
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
-          <button
-            id="mobile-cta-btn"
-            className="btn-primary px-6 py-3 rounded-full font-label-md text-label-md text-on-primary font-bold w-full mt-2"
-          >
-            Start a Project
-          </button>
+          {navLinks.map((link) => {
+            const isActive = link.page === 'solutions' && currentPage === 'solutions'
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`font-label-md text-label-md transition-colors duration-300 py-2 ${
+                  isActive
+                    ? 'text-primary font-bold'
+                    : 'text-on-surface-variant hover:text-primary'
+                }`}
+                onClick={(e) => handleNavClick(e, link.page, link.href)}
+              >
+                {link.label}
+              </a>
+            )
+          })}
         </div>
       )}
     </nav>

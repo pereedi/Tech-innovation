@@ -23,7 +23,11 @@ function useFadeIn(ref: React.RefObject<HTMLElement | null>) {
   }, [ref])
 }
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  onExploreSolutions?: () => void
+}
+
+export default function HeroSection({ onExploreSolutions }: HeroSectionProps) {
   const heroLeftRef  = useRef<HTMLDivElement>(null)
   const heroRightRef = useRef<HTMLDivElement>(null)
 
@@ -55,6 +59,7 @@ export default function HeroSection() {
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               id="hero-explore-btn"
+              onClick={onExploreSolutions}
               className="btn-primary px-8 py-4 rounded-full font-label-md text-label-md text-on-primary font-bold tracking-wide"
             >
               Explore Our Solutions

@@ -1,0 +1,307 @@
+.kc-phone-thumbnail-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 0;
+  user-select: none;
+}
+
+.phone-device-frame {
+  width: 280px;
+  border-radius: 36px;
+  padding: 12px;
+  background: linear-gradient(145deg, #262936 0%, #12131a 100%);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.65),
+    0 0 30px rgba(0, 241, 254, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  position: relative;
+  font-family: 'Inter', sans-serif;
+}
+
+.phone-notch {
+  width: 96px;
+  height: 20px;
+  background: #090a0f;
+  border-radius: 999px;
+  margin: 2px auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.notch-speaker {
+  width: 32px;
+  height: 4px;
+  border-radius: 4px;
+  background: #1f222e;
+}
+
+.notch-camera {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2e5bff 20%, #0d1326 80%);
+  box-shadow: 0 0 4px rgba(46, 91, 255, 0.6);
+}
+
+.phone-screen-content {
+  background: #0d0e12;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile Header */
+.mobile-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: rgba(19, 20, 28, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.mobile-time {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8e90a2;
+}
+
+.mobile-title-center {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e5e2e3;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.mobile-export-btn {
+  background: linear-gradient(135deg, #00f1fe, #2e5bff);
+  color: #001356;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0, 241, 254, 0.35);
+}
+
+/* Mobile Viewport */
+.mobile-viewport-box {
+  position: relative;
+  width: 100%;
+  height: 175px;
+  background:
+    radial-gradient(circle at 75% 25%, rgba(0, 241, 254, 0.32), transparent 55%),
+    radial-gradient(circle at 25% 75%, rgba(128, 62, 255, 0.4), transparent 60%),
+    linear-gradient(160deg, #0b0c14 0%, #161829 50%, #090a10 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  animation: kc-creator-reel-motion 6s ease-in-out infinite alternate;
+}
+
+@keyframes kc-creator-reel-motion {
+  0% {
+    transform: scale(1.02) translateY(0px);
+    filter: brightness(1) contrast(1.04);
+  }
+  50% {
+    transform: scale(1.08) translate(-2px, -3px);
+    filter: brightness(1.08) contrast(1.08);
+  }
+  100% {
+    transform: scale(1.12) translate(2px, -5px);
+    filter: brightness(1.03) contrast(1.05);
+  }
+}
+
+.mobile-aspect-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(13, 14, 18, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #00f1fe;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.mobile-target-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(46, 91, 255, 0.25);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(184, 195, 255, 0.3);
+  color: #efefff;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Mobile Mini Timeline */
+.mobile-timeline-area {
+  padding: 10px 12px;
+  background: #111218;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.mobile-timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.timecode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  color: #00f1fe;
+  font-weight: 600;
+}
+
+.fps-counter {
+  font-size: 9px;
+  font-weight: 700;
+  color: #8e90a2;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.mobile-tracks-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+}
+
+.mobile-tracks-stack::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 20%;
+  width: 1.5px;
+  background: #00f1fe;
+  box-shadow: 0 0 6px #00f1fe;
+  pointer-events: none;
+  animation: kc-playhead-sweep 4s linear infinite;
+}
+
+@keyframes kc-playhead-sweep {
+  0% {
+    left: 15%;
+  }
+  100% {
+    left: 82%;
+  }
+}
+
+.m-track {
+  width: 100%;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  overflow: hidden;
+}
+
+.m-clip {
+  height: 100%;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  padding: 0 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.m-clip.text {
+  background: rgba(128, 62, 255, 0.35);
+  border: 1px solid rgba(209, 188, 255, 0.45);
+  color: #f5edff;
+  margin-left: 12%;
+}
+
+.m-clip.video {
+  background: rgba(46, 91, 255, 0.35);
+  border: 1px solid rgba(184, 195, 255, 0.45);
+  color: #efefff;
+}
+
+.m-clip.audio {
+  background: rgba(0, 241, 254, 0.22);
+  border: 1px solid rgba(0, 241, 254, 0.45);
+  color: #ddfcff;
+}
+
+/* Mobile Bottom Action Bar */
+.mobile-bottom-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px 8px 10px;
+  background: #0b0c10;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.m-tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 2px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #8e90a2;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.m-tool-btn:hover {
+  color: #e5e2e3;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.m-tool-btn.active {
+  color: #00f1fe;
+  background: rgba(0, 241, 254, 0.1);
+  border-color: rgba(0, 241, 254, 0.28);
+}
+
